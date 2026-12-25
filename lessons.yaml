@@ -1,0 +1,580 @@
+lessons:
+  - id: first-query
+    number: "01"
+    title: First Query
+    chapter: chapters/01-first-query.md
+    sql: source/first-query.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: psql-basics
+    number: "02"
+    title: psql Basics
+    chapter: chapters/02-psql-basics.md
+    sql: source/psql-basics.sql
+    seed: []
+    expect:
+      - { sql: "SELECT current_database()", equals: postgres }
+    notes:
+      - Backslash meta-commands such as \dt run only in psql. Use the catalog SQL in the lesson instead.
+
+  - id: select-basics
+    number: "03"
+    title: SELECT Basics
+    chapter: chapters/03-select-basics.md
+    sql: source/select-basics.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: where
+    number: "04"
+    title: WHERE
+    chapter: chapters/04-where.md
+    sql: source/where.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: order-by
+    number: "05"
+    title: ORDER BY
+    chapter: chapters/05-order-by.md
+    sql: source/order-by.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: select-from-table
+    number: "06"
+    title: SELECT from a Table
+    chapter: chapters/06-select-from-table.md
+    sql: source/select-from-table.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+
+  - id: limit-offset
+    number: "07"
+    title: LIMIT and OFFSET
+    chapter: chapters/07-limit-offset.md
+    sql: source/limit-offset.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+
+  - id: distinct
+    number: "08"
+    title: DISTINCT
+    chapter: chapters/08-distinct.md
+    sql: source/distinct.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+
+  - id: nulls
+    number: "09"
+    title: NULLs
+    chapter: chapters/09-nulls.md
+    sql: source/nulls.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: expressions
+    number: "10"
+    title: Expressions
+    chapter: chapters/10-expressions.md
+    sql: source/expressions.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+
+  - id: numeric-types
+    number: "11"
+    title: Numeric Types
+    chapter: chapters/11-numeric-types.md
+    sql: source/numeric-types.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: text-types
+    number: "12"
+    title: Text Types
+    chapter: chapters/12-text-types.md
+    sql: source/text-types.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: boolean-and-dates
+    number: "13"
+    title: Boolean and Dates
+    chapter: chapters/13-boolean-and-dates.md
+    sql: source/boolean-and-dates.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: uuid-jsonb
+    number: "14"
+    title: UUID and JSONB
+    chapter: chapters/14-uuid-jsonb.md
+    sql: source/uuid-jsonb.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: arrays-and-enum
+    number: "15"
+    title: Arrays and ENUM
+    chapter: chapters/15-arrays-and-enum.md
+    sql: source/arrays-and-enum.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: create-table
+    number: "16"
+    title: CREATE TABLE
+    chapter: chapters/16-create-table.md
+    sql: source/create-table.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: column-types-and-constraints
+    number: "17"
+    title: Column Types and Constraints
+    chapter: chapters/17-column-types-and-constraints.md
+    sql: source/column-types-and-constraints.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: alter-table-and-drop
+    number: "18"
+    title: ALTER TABLE and DROP
+    chapter: chapters/18-alter-table-and-drop.md
+    sql: source/alter-table-and-drop.sql
+    seed: [source/seed/products.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM products", equals: 3 }
+
+  - id: primary-keys-and-unique
+    number: "19"
+    title: Primary Keys and UNIQUE
+    chapter: chapters/19-primary-keys-and-unique.md
+    sql: source/primary-keys-and-unique.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: foreign-keys
+    number: "20"
+    title: Foreign Keys and REFERENCES
+    chapter: chapters/20-foreign-keys.md
+    sql: source/foreign-keys.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: not-null-and-default
+    number: "21"
+    title: NOT NULL and DEFAULT
+    chapter: chapters/21-not-null-and-default.md
+    sql: source/not-null-and-default.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: identity-and-sequences
+    number: "22"
+    title: Identity Columns and Sequences
+    chapter: chapters/22-identity-and-sequences.md
+    sql: source/identity-and-sequences.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: schemas
+    number: "23"
+    title: Schemas and search_path
+    chapter: chapters/23-schemas.md
+    sql: source/schemas.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: insert
+    number: "24"
+    title: INSERT
+    chapter: chapters/24-insert.md
+    sql: source/insert.sql
+    seed: [source/seed/fruits-empty.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 0 }
+
+  - id: upsert
+    number: "25"
+    title: UPSERT (ON CONFLICT)
+    chapter: chapters/25-upsert.md
+    sql: source/upsert.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: update
+    number: "26"
+    title: UPDATE
+    chapter: chapters/26-update.md
+    sql: source/update.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT name FROM fruits WHERE id = 1", equals: apple }
+
+  - id: delete
+    number: "27"
+    title: DELETE
+    chapter: chapters/27-delete.md
+    sql: source/delete.sql
+    seed: [source/seed/fruits-updated.sql]
+    expect:
+      - { sql: "SELECT name FROM fruits WHERE id = 3", equals: chestnut }
+
+  - id: returning
+    number: "28"
+    title: RETURNING
+    chapter: chapters/28-returning.md
+    sql: source/returning.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: inner-and-left-join
+    number: "29"
+    title: INNER and LEFT JOIN
+    chapter: chapters/29-inner-and-left-join.md
+    sql: source/inner-and-left-join.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: right-and-full-join
+    number: "30"
+    title: RIGHT and FULL JOIN
+    chapter: chapters/30-right-and-full-join.md
+    sql: source/right-and-full-join.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM customers_example", equals: 3 }
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: self-join
+    number: "31"
+    title: Self-Join
+    chapter: chapters/31-self-join.md
+    sql: source/self-join.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: union-intersect-except
+    number: "32"
+    title: UNION, INTERSECT, EXCEPT
+    chapter: chapters/32-union-intersect-except.md
+    sql: source/union-intersect-except.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+
+  - id: count-sum-avg
+    number: "33"
+    title: COUNT, SUM, AVG
+    chapter: chapters/33-count-sum-avg.md
+    sql: source/count-sum-avg.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+
+  - id: group-by
+    number: "34"
+    title: GROUP BY
+    chapter: chapters/34-group-by.md
+    sql: source/group-by.sql
+    seed: [source/seed/fruits.sql, source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: having
+    number: "35"
+    title: HAVING
+    chapter: chapters/35-having.md
+    sql: source/having.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: scalar-and-in-subqueries
+    number: "36"
+    title: Scalar and IN Subqueries
+    chapter: chapters/36-scalar-and-in-subqueries.md
+    sql: source/scalar-and-in-subqueries.sql
+    seed: [source/seed/fruits.sql, source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+      - { sql: "SELECT count(*) FROM customers_example", equals: 3 }
+
+  - id: exists-and-derived-tables
+    number: "37"
+    title: EXISTS and Derived Tables
+    chapter: chapters/37-exists-and-derived-tables.md
+    sql: source/exists-and-derived-tables.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM customers_example", equals: 3 }
+
+  - id: cte
+    number: "38"
+    title: Common Table Expressions (WITH)
+    chapter: chapters/38-cte.md
+    sql: source/cte.sql
+    seed: [source/seed/join-tables.sql, source/seed/employees.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+      - { sql: "SELECT count(*) FROM employees_example", equals: 5 }
+
+  - id: window-functions
+    number: "39"
+    title: Window Functions
+    chapter: chapters/39-window-functions.md
+    sql: source/window-functions.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: string-and-numeric-functions
+    number: "40"
+    title: String and Numeric Functions
+    chapter: chapters/40-string-and-numeric-functions.md
+    sql: source/string-and-numeric-functions.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: date-functions-and-coalesce
+    number: "41"
+    title: Date Functions and COALESCE
+    chapter: chapters/41-date-functions-and-coalesce.md
+    sql: source/date-functions-and-coalesce.sql
+    seed: [source/seed/tasks.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM tasks_example", equals: 2 }
+
+  - id: case
+    number: "42"
+    title: CASE
+    chapter: chapters/42-case.md
+    sql: source/case.sql
+    seed: [source/seed/fruits-updated.sql, source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT name FROM fruits WHERE id = 1", equals: apricot }
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: create-index
+    number: "43"
+    title: CREATE INDEX
+    chapter: chapters/43-create-index.md
+    sql: source/create-index.sql
+    seed: [source/seed/fruits.sql, source/seed/join-tables.sql, source/seed/tasks.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+      - { sql: "SELECT count(*) FROM tasks_example", equals: 2 }
+
+  - id: when-to-index
+    number: "44"
+    title: When to Index
+    chapter: chapters/44-when-to-index.md
+    sql: source/when-to-index.sql
+    seed: [source/seed/fruits-updated.sql]
+    expect:
+      - { sql: "SELECT name FROM fruits WHERE id = 1", equals: apricot }
+
+  - id: explain
+    number: "45"
+    title: EXPLAIN and Query Plans
+    chapter: chapters/45-explain.md
+    sql: source/explain.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: begin-commit-rollback
+    number: "46"
+    title: BEGIN, COMMIT, ROLLBACK
+    chapter: chapters/46-begin-commit-rollback.md
+    sql: source/begin-commit-rollback.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+    twoTabs: true
+    notes:
+      - Open a second browser tab to watch isolation. Each tab has its own Postgres connection to the same database.
+
+  - id: savepoints
+    number: "47"
+    title: Savepoints
+    chapter: chapters/47-savepoints.md
+    sql: source/savepoints.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: create-view
+    number: "48"
+    title: CREATE VIEW
+    chapter: chapters/48-create-view.md
+    sql: source/create-view.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM customers_example", equals: 3 }
+
+  - id: materialized-views
+    number: "49"
+    title: Materialized Views
+    chapter: chapters/49-materialized-views.md
+    sql: source/materialized-views.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: functions-and-plpgsql
+    number: "50"
+    title: Functions and PL/pgSQL
+    chapter: chapters/50-functions-and-plpgsql.md
+    sql: source/functions-and-plpgsql.sql
+    seed: [source/seed/join-tables.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM orders_example", equals: 3 }
+
+  - id: triggers
+    number: "51"
+    title: Triggers
+    chapter: chapters/51-triggers.md
+    sql: source/triggers.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: full-text-search
+    number: "52"
+    title: Full-Text Search
+    chapter: chapters/52-full-text-search.md
+    sql: source/full-text-search.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+
+  - id: vacuum-and-analyze
+    number: "53"
+    title: VACUUM and ANALYZE
+    chapter: chapters/53-vacuum-and-analyze.md
+    sql: source/vacuum-and-analyze.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+
+  - id: pg-dump-and-restore
+    number: "54"
+    title: pg_dump and pg_restore
+    chapter: chapters/54-pg-dump-and-restore.md
+    sql: source/pg-dump-and-restore.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+    dump: true
+    notes:
+      - Use Dump database to run pg_dump against the current tutorial database and list objects.
+
+  - id: roles-and-grant
+    number: "55"
+    title: Roles and GRANT
+    chapter: chapters/55-roles-and-grant.md
+    sql: source/roles-and-grant.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+    notes:
+      - This tutorial connects as a superuser, so CREATE ROLE and GRANT run for real. Reset lesson drops the tutorial roles.
+
+  - id: psql-meta-commands
+    number: "56"
+    title: psql Meta-commands
+    chapter: chapters/56-psql-meta-commands.md
+    sql: source/psql-meta-commands.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+    notes:
+      - Meta-commands are psql client shortcuts. The SQL file shows catalog equivalents you can run here.
+
+  - id: copy
+    number: "57"
+    title: COPY
+    chapter: chapters/57-copy.md
+    sql: source/copy.sql
+    seed: [source/seed/fruits.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM fruits", equals: 8 }
+    notes:
+      - COPY ... TO STDOUT is shown as a table by default. Switch to CSV to see the export text. File import with \copy is out of scope.
+
+  - id: vector-basics
+    number: "58"
+    title: Vector Basics
+    chapter: chapters/58-vector-basics.md
+    sql: source/vector-basics.sql
+    seed: []
+    expect:
+      - { sql: "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'", equals: 0 }
+      - { sql: "SELECT extversion FROM pg_extension WHERE extname = 'vector'", min: 1 }
+
+  - id: distance-and-exact-search
+    number: "59"
+    title: Distance and Exact Search
+    chapter: chapters/59-distance-and-exact-search.md
+    sql: source/distance-and-exact-search.sql
+    seed: [source/seed/vectors-items.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM items", equals: 5 }
+
+  - id: hnsw-indexes
+    number: "60"
+    title: HNSW Indexes
+    chapter: chapters/60-hnsw-indexes.md
+    sql: source/hnsw-indexes.sql
+    seed: [source/seed/vectors-ann.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM items_ann", equals: 4000 }
+
+  - id: filtering-and-iterative-scan
+    number: "62"
+    title: Filtering and Iterative Scan
+    chapter: chapters/62-filtering-and-iterative-scan.md
+    sql: source/filtering-and-iterative-scan.sql
+    seed: [source/seed/vectors-filter.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM items_filter", equals: 2000 }
+
+  - id: hybrid-search
+    number: "64"
+    title: Hybrid Search
+    chapter: chapters/64-hybrid-search.md
+    sql: source/hybrid-search.sql
+    seed: [source/seed/vectors-hybrid.sql]
+    expect:
+      - { sql: "SELECT count(*) FROM docs_hybrid", equals: 5 }

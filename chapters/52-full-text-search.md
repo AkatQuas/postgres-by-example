@@ -89,4 +89,6 @@ Source: [full-text-search.sql](../source/full-text-search.sql)
 
 Next: [VACUUM and ANALYZE](53-vacuum-and-analyze.md)
 
+Later: [Vector Basics](58-vector-basics.md)
+
 **Home:** [Postgres by Example](https://github.com/boringcollege/postgres-by-example)

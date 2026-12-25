@@ -65,6 +65,8 @@ id,name
 
 Source: [copy.sql](../source/copy.sql)
 
+Next: [Vector Basics](58-vector-basics.md)
+
 [Back to Table of Contents](../README.md)
 
 **Home:** [Postgres by Example](https://github.com/boringcollege/postgres-by-example)

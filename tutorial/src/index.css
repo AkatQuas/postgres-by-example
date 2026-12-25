@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 244 247 251;
+  --foreground: 27 36 48;
+  --card: 255 255 255;
+  --muted: 92 107 122;
+  --border: 213 222 232;
+  --accent: 29 111 216;
+  --danger: 196 60 69;
+  --ok: 27 140 78;
+  --secondary: 61 76 92;
+  --surface-secondary: 238 243 248;
+  --strong: 183 196 209;
+  --warning: 154 107 0;
+}
+
+.dark {
+  --background: 15 20 25;
+  --foreground: 231 236 241;
+  --card: 23 30 38;
+  --muted: 139 154 171;
+  --border: 42 53 66;
+  --accent: 61 156 240;
+  --danger: 240 113 120;
+  --ok: 127 217 154;
+  --secondary: 183 195 208;
+  --surface-secondary: 34 44 56;
+  --strong: 61 76 92;
+  --warning: 230 180 80;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.markdown h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 0.75rem; }
+.markdown h2, .markdown h3 { font-size: 1.05rem; font-weight: 650; margin: 1.1rem 0 0.4rem; }
+.markdown p, .markdown li { line-height: 1.55; color: rgb(var(--secondary)); }
+.markdown ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+.markdown a { color: rgb(var(--accent)); }
+.markdown code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; }
+.markdown pre { background: rgb(var(--card)); border: 1px solid rgb(var(--border)); border-radius: 8px; padding: 0.75rem; overflow: auto; }
+.markdown table { border-collapse: collapse; margin: 0.6rem 0; }
+.markdown th, .markdown td { border: 1px solid rgb(var(--border)); padding: 0.25rem 0.5rem; }
+
+.cm-editor { height: 100%; font-size: 13px; }
+.cm-scroller { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }

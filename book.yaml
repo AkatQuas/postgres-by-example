@@ -62,3 +62,8 @@ chapters:
   - { file: chapters/55-roles-and-grant.md, title: Roles and GRANT }
   - { file: chapters/56-psql-meta-commands.md, title: psql Meta-commands }
   - { file: chapters/57-copy.md, title: COPY }
+  - { file: chapters/58-vector-basics.md, title: Vector Basics }
+  - { file: chapters/59-distance-and-exact-search.md, title: Distance and Exact Search }
+  - { file: chapters/60-hnsw-indexes.md, title: HNSW Indexes }
+  - { file: chapters/62-filtering-and-iterative-scan.md, title: Filtering and Iterative Scan }
+  - { file: chapters/64-hybrid-search.md, title: Hybrid Search }

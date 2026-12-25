@@ -11,3 +11,7 @@ Thumbs.db
 # Optional: local Postgres / dumps if you use them
 # .pgpass
 # *.dump
+
+# Interactive tutorial
+tutorial/node_modules/
+tutorial/dist/

@@ -1,17 +1,17 @@
 SELECT current_user, session_user;
 
--- Role creation (uncomment if you have superuser)
--- CREATE ROLE app_read NOLOGIN;
--- CREATE ROLE alice LOGIN PASSWORD 'change-me' IN ROLE app_read;
--- CREATE ROLE app_write NOLOGIN;
+-- Role creation. The interactive tutorial connects as a superuser, so these run.
+CREATE ROLE app_read NOLOGIN;
+CREATE ROLE alice LOGIN PASSWORD 'change-me' IN ROLE app_read;
+CREATE ROLE app_write NOLOGIN;
 
--- GRANT USAGE  ON SCHEMA public TO app_read;
--- GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_read;
--- ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO app_read;
+GRANT USAGE  ON SCHEMA public TO app_read;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_read;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO app_read;
 
--- GRANT app_read TO app_write;
--- GRANT INSERT, UPDATE, DELETE ON fruits TO app_write;
--- REVOKE INSERT ON fruits FROM app_write;
+GRANT app_read TO app_write;
+GRANT INSERT, UPDATE, DELETE ON fruits TO app_write;
+REVOKE INSERT ON fruits FROM app_write;
 
 SELECT grantee, privilege_type
 FROM information_schema.role_table_grants

@@ -13,25 +13,25 @@ PostgreSQL has a single concept — the *role* — for both users and groups. A 
 -- Inspect the current session
 SELECT current_user, session_user;
 
--- Create roles (you need superuser to do this; comment out if not allowed)
--- CREATE ROLE app_read NOLOGIN;                                 -- a "group" role
--- CREATE ROLE alice LOGIN PASSWORD 'change-me' IN ROLE app_read;
--- CREATE ROLE app_write NOLOGIN;
+-- Create roles (the interactive tutorial connects as superuser)
+CREATE ROLE app_read NOLOGIN;                                 -- a "group" role
+CREATE ROLE alice LOGIN PASSWORD 'change-me' IN ROLE app_read;
+CREATE ROLE app_write NOLOGIN;
 
 -- Grant access to a schema and read on tables
--- GRANT USAGE  ON SCHEMA public TO app_read;
--- GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_read;
+GRANT USAGE  ON SCHEMA public TO app_read;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_read;
 
 -- Future tables in this schema also get SELECT for app_read
--- ALTER DEFAULT PRIVILEGES IN SCHEMA public
---   GRANT SELECT ON TABLES TO app_read;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT ON TABLES TO app_read;
 
 -- Write-level
--- GRANT app_read TO app_write;                          -- inheritance: app_write also reads
--- GRANT INSERT, UPDATE, DELETE ON fruits TO app_write;
+GRANT app_read TO app_write;                          -- inheritance: app_write also reads
+GRANT INSERT, UPDATE, DELETE ON fruits TO app_write;
 
 -- Revoke
--- REVOKE INSERT ON fruits FROM app_write;
+REVOKE INSERT ON fruits FROM app_write;
 
 -- Inspect your privileges on a table
 SELECT grantee, privilege_type
@@ -72,7 +72,7 @@ Privileges on tables are *not* inherited from schema-level grants. To use a tabl
 
 Row-level security (RLS) is a more advanced feature: you `ENABLE ROW LEVEL SECURITY` on a table and write `POLICY`s that filter rows by predicate. With RLS, a query like `SELECT * FROM tenant_docs` returns only the rows visible to the current role/setting — perfect for multi-tenant apps.
 
-To run (most lines are commented because they require superuser; uncomment and adjust to your environment):
+To run (the interactive tutorial connects as superuser, so the role statements are enabled; on a personal install without superuser, comment them out):
 
 ```bash
 $ psql -f source/roles-and-grant.sql postgres
